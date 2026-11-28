@@ -1,0 +1,6 @@
+{
+  "name": "BreatheWise AI",
+  "description": "Breathe Better. Live Smarter. An AI-powered urban air quality assistant helping families navigate winter smog with live Open-Meteo telemetry, personalized Gemini daily routines, indoor air guidance, safe sustainable mobility, and transparent carbon impact tracking.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
