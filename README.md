@@ -2,8 +2,6 @@
 
 An AI-powered urban air quality assistant built for **PromptWars 2026 – Challenge 6: Urban Air Quality Assistant**. BreatheWise AI helps families navigate winter smog and urban air pollution using live **Open-Meteo Air Quality & Weather** telemetry, personalized **Google Gemini** recommendations, indoor protection checklists, smog-safe sustainable mobility trade-offs, and transparent carbon impact accounting.
 
----
-
 ## Key Features
 
 1. **Live Hyperlocal Dashboard**
@@ -35,8 +33,6 @@ An AI-powered urban air quality assistant built for **PromptWars 2026 – Challe
 8. **AI Chat Assistant & Alerts/Reports**
    - Conversational Gemini assistant grounded in live telemetry, configurable AQI threshold alerts, saved action logs, before/after habit tracking, and AI weekly reflections.
 
----
-
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Recharts, Lucide React, Motion
@@ -47,8 +43,6 @@ An AI-powered urban air quality assistant built for **PromptWars 2026 – Challe
   - Open-Meteo Geocoding API
   - OpenStreetMap Nominatim (reverse geocoding fallback)
 - **Persistence:** Browser `localStorage`
-
----
 
 ## Project Structure
 
@@ -85,8 +79,6 @@ An AI-powered urban air quality assistant built for **PromptWars 2026 – Challe
             └── AlertsReportsView.tsx
 ```
 
----
-
 ## Backend API Endpoints
 
 | Method | Endpoint | Description |
@@ -99,8 +91,6 @@ An AI-powered urban air quality assistant built for **PromptWars 2026 – Challe
 | `POST` | `/api/ai/indoor-advice` | Generate room-specific indoor air quality guidance |
 | `POST` | `/api/ai/chat` | Conversational Gemini Q&A grounded in live telemetry |
 | `POST` | `/api/ai/weekly-report` | Generate weekly reflection from logged actions |
-
----
 
 ## Local Setup
 
@@ -137,8 +127,6 @@ npm run lint
 npm run build
 npm start
 ```
-
----
 
 ## Scientific & AI Guardrails
 
