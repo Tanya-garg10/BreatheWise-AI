@@ -15,7 +15,35 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const GEMINI_MODEL = 'gemini-4-hydrogen';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const FALLBACK_GEMINI_MODEL = 'gemini-2.5-flash';
+
+async function generateWithFallback(
+  ai: GoogleGenAI,
+  params: Parameters<GoogleGenAI['models']['generateContent']>[0]
+) {
+  try {
+    return await ai.models.generateContent(params);
+  } catch (err: unknown) {
+    const errorStr = String(err);
+    // If rate-limited, overloaded, or experimental model unavailable (503 / 429 / UNAVAILABLE), retry with fallback
+    if (
+      (errorStr.includes('503') ||
+        errorStr.includes('429') ||
+        errorStr.includes('UNAVAILABLE') ||
+        errorStr.includes('high demand') ||
+        errorStr.includes('ResourceExhausted')) &&
+      params.model !== FALLBACK_GEMINI_MODEL
+    ) {
+      console.warn(`Primary model ${params.model} overloaded, falling back to ${FALLBACK_GEMINI_MODEL}`);
+      return await ai.models.generateContent({
+        ...params,
+        model: FALLBACK_GEMINI_MODEL,
+      });
+    }
+    throw err;
+  }
+}
 
 function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -372,7 +400,7 @@ Provide exactly 5 chronological blocks: Morning, Midday, Afternoon, Evening, and
 Each block should give practical outdoor timing or safer indoor alternatives, ventilation advice, and exposure precautions tailored to the household's age groups and preferences.
 `;
 
-    const response = await ai.models.generateContent({
+    const response = await generateWithFallback(ai, {
       model: GEMINI_MODEL,
       contents: prompt,
       config: {
@@ -471,7 +499,7 @@ Include:
 - An explicit sensor honesty note stating whether indoor air is measured or unmeasured.
 `;
 
-    const response = await ai.models.generateContent({
+    const response = await generateWithFallback(ai, {
       model: GEMINI_MODEL,
       contents: prompt,
       config: {
@@ -550,7 +578,7 @@ app.post('/api/ai/chat', async (req, res) => {
       ? `CONVERSATION HISTORY:\n${recentHistory}\n\nUSER QUESTION:\n${userMsg}`
       : `USER QUESTION:\n${userMsg}`;
 
-    const response = await ai.models.generateContent({
+    const response = await generateWithFallback(ai, {
       model: GEMINI_MODEL,
       contents: prompt,
       config: {
@@ -589,7 +617,7 @@ Summarize this household's air-smart progress and suggest one realistic next-wee
 - Before/After Habit Comparison: ${sanitizeText(habitDeltaSummary, 500) || 'No habit check-in logged yet'}
 `;
 
-    const response = await ai.models.generateContent({
+    const response = await generateWithFallback(ai, {
       model: GEMINI_MODEL,
       contents: prompt,
       config: {

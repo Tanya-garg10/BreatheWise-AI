@@ -3,6 +3,7 @@ import { Send, Loader2, Trash2, AlertCircle, MessageSquare } from 'lucide-react'
 import type { ChatMessage, EnvironmentSnapshot, FamilyProfile } from '../../types/breathewise';
 import { sendAiChat } from '../../services/api';
 import { formatDisplayTimestamp } from '../../utils/aqi';
+import { FormattedMessage } from '../FormattedMessage';
 
 interface ChatAssistantViewProps {
   snapshot: EnvironmentSnapshot | null;
@@ -151,13 +152,17 @@ export function ChatAssistantView({
               className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
             >
               <div
-                className={`max-w-2xl rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                className={`max-w-2xl rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   msg.role === 'user'
-                    ? 'bg-teal-700 text-white'
+                    ? 'bg-teal-700 text-white whitespace-pre-wrap'
                     : 'border border-slate-200 bg-white text-slate-800'
                 }`}
               >
-                {msg.content}
+                {msg.role === 'user' ? (
+                  msg.content
+                ) : (
+                  <FormattedMessage content={msg.content} />
+                )}
               </div>
               <div className="mt-1 text-[11px] text-slate-400 font-mono tabular-nums px-1">
                 {msg.role === 'user' ? 'You' : 'BreatheWise AI'} · {formatDisplayTimestamp(msg.timestamp)}

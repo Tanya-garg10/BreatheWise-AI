@@ -17,6 +17,7 @@ import type {
 } from '../../types/breathewise';
 import { generateWeeklyReport } from '../../services/api';
 import { formatDisplayTimestamp } from '../../utils/aqi';
+import { FormattedMessage } from '../FormattedMessage';
 
 interface AlertsReportsViewProps {
   snapshot: EnvironmentSnapshot | null;
@@ -341,14 +342,18 @@ export function AlertsReportsView({
 
           {report ? (
             <div className="space-y-3 border-t border-slate-100 pt-4">
-              <p className="text-sm text-slate-800 leading-relaxed">{report.summary}</p>
+              <div className="text-sm text-slate-800 leading-relaxed">
+                <FormattedMessage content={report.summary} />
+              </div>
               <ul className="list-disc pl-4 space-y-1 text-xs text-slate-600">
                 {report.highlights.map((h, i) => (
-                  <li key={i}>{h}</li>
+                  <li key={i}>
+                    <FormattedMessage content={h} />
+                  </li>
                 ))}
               </ul>
               <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3 text-xs text-emerald-950">
-                <strong>Next Week Focus:</strong> {report.nextWeekFocus}
+                <strong>Next Week Focus:</strong> <FormattedMessage content={report.nextWeekFocus} />
               </div>
             </div>
           ) : (
