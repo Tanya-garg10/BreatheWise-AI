@@ -53,7 +53,8 @@ export function DashboardView({
 
   if (loading && !snapshot) {
     return (
-      <div className="space-y-6" aria-busy="true">
+      <div className="space-y-6" role="status" aria-busy="true" aria-label="Loading air quality telemetry">
+        <span className="sr-only">Loading air quality telemetry...</span>
         <div className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-white" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
@@ -331,30 +332,40 @@ export function DashboardView({
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1 rounded-xl bg-slate-100 p-1 self-start">
+          <div
+            className="inline-flex items-center gap-1 rounded-xl bg-slate-100 p-1 self-start"
+            role="tablist"
+            aria-label="Air telemetry trend charts"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={chartTab === 'particulates'}
               onClick={() => setChartTab('particulates')}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                chartTab === 'particulates' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+                chartTab === 'particulates' ? 'bg-white text-slate-900 shadow-xs font-semibold' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               PM2.5 &amp; PM10 (µg/m³)
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={chartTab === 'aqi'}
               onClick={() => setChartTab('aqi')}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                chartTab === 'aqi' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+                chartTab === 'aqi' ? 'bg-white text-slate-900 shadow-xs font-semibold' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               US AQI Index
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={chartTab === 'dispersion'}
               onClick={() => setChartTab('dispersion')}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                chartTab === 'dispersion' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+                chartTab === 'dispersion' ? 'bg-white text-slate-900 shadow-xs font-semibold' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Wind &amp; Temp

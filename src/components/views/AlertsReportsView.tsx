@@ -143,8 +143,13 @@ export function AlertsReportsView({
               max={200}
               step={10}
               value={alertThreshold}
+              aria-valuemin={50}
+              aria-valuemax={200}
+              aria-valuenow={alertThreshold}
+              aria-valuetext={`${alertThreshold} US AQI`}
+              aria-label="Alert Threshold (US AQI)"
               onChange={(e) => onChangeThreshold(Number(e.target.value))}
-              className="w-32 accent-teal-700"
+              className="w-32 accent-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded"
             />
             <span className="font-mono text-sm font-semibold text-teal-800 tabular-nums w-10">
               {alertThreshold}
@@ -207,11 +212,12 @@ export function AlertsReportsView({
                   type="number"
                   min={0}
                   max={40}
+                  aria-label="Baseline solo car trips per week"
                   value={draftHabit.baselineCarTripsPerWeek}
                   onChange={(e) =>
                     setDraftHabit({ ...draftHabit, baselineCarTripsPerWeek: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 />
               </label>
               <label className="text-[11px] text-slate-500">
@@ -220,11 +226,12 @@ export function AlertsReportsView({
                   type="number"
                   min={0}
                   max={40}
+                  aria-label="Current solo car trips per week"
                   value={draftHabit.currentCarTripsPerWeek}
                   onChange={(e) =>
                     setDraftHabit({ ...draftHabit, currentCarTripsPerWeek: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 />
               </label>
             </div>
@@ -244,11 +251,12 @@ export function AlertsReportsView({
                   type="number"
                   min={0}
                   max={7}
+                  aria-label="Baseline ventilation checked days per week"
                   value={draftHabit.baselineVentilationCheckedDays}
                   onChange={(e) =>
                     setDraftHabit({ ...draftHabit, baselineVentilationCheckedDays: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 />
               </label>
               <label className="text-[11px] text-slate-500">
@@ -257,11 +265,12 @@ export function AlertsReportsView({
                   type="number"
                   min={0}
                   max={7}
+                  aria-label="Current ventilation checked days per week"
                   value={draftHabit.currentVentilationCheckedDays}
                   onChange={(e) =>
                     setDraftHabit({ ...draftHabit, currentVentilationCheckedDays: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 />
               </label>
             </div>
@@ -279,11 +288,12 @@ export function AlertsReportsView({
                   type="number"
                   min={0}
                   max={14}
+                  aria-label="Baseline damp dusting sessions per week"
                   value={draftHabit.baselineDampDustingPerWeek}
                   onChange={(e) =>
                     setDraftHabit({ ...draftHabit, baselineDampDustingPerWeek: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 />
               </label>
               <label className="text-[11px] text-slate-500">
@@ -292,11 +302,12 @@ export function AlertsReportsView({
                   type="number"
                   min={0}
                   max={14}
+                  aria-label="Current damp dusting sessions per week"
                   value={draftHabit.currentDampDustingPerWeek}
                   onChange={(e) =>
                     setDraftHabit({ ...draftHabit, currentDampDustingPerWeek: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono tabular-nums text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 />
               </label>
             </div>

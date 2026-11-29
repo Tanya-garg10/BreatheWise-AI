@@ -121,7 +121,8 @@ export function IndoorAssistantView({
               value={indoorPm25Input}
               onChange={(e) => setIndoorPm25Input(e.target.value)}
               placeholder="PM2.5 µg/m³"
-              className="w-32 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none"
+              aria-label="Indoor PM2.5 reading in micrograms per cubic meter"
+              className="w-32 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
             />
           )}
         </div>
@@ -141,26 +142,28 @@ export function IndoorAssistantView({
             type="button"
             onClick={handleGenerate}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors disabled:opacity-60 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
           >
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+            {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}
             <span>{loading ? 'Analyzing Room...' : `Get ${selectedRoom} Plan`}</span>
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Select room for indoor guidance">
           {ROOMS.map((room) => (
             <button
               key={room}
               type="button"
+              role="radio"
+              aria-checked={selectedRoom === room}
               onClick={() => setSelectedRoom(room)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                 selectedRoom === room
-                  ? 'border-teal-600 bg-teal-700 text-white'
+                  ? 'border-teal-600 bg-teal-700 text-white font-semibold'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
-              <Home className="h-4 w-4" />
+              <Home className="h-4 w-4" aria-hidden="true" />
               <span>{room}</span>
             </button>
           ))}

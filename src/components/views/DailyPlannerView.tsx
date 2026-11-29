@@ -83,16 +83,22 @@ export function DailyPlannerView({
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="radiogroup"
+          aria-label="Planning routine focus mode"
+        >
           <span className="text-xs font-medium text-slate-500 mr-1">Focus:</span>
           {FOCUS_MODES.map((mode) => (
             <button
               key={mode}
               type="button"
+              role="radio"
+              aria-checked={focusMode === mode}
               onClick={() => setFocusMode(mode)}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                 focusMode === mode
-                  ? 'border-teal-600 bg-teal-50 text-teal-900'
+                  ? 'border-teal-600 bg-teal-50 text-teal-900 font-semibold'
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -102,9 +108,13 @@ export function DailyPlannerView({
         </div>
 
         {error && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          <div
+            role="alert"
+            aria-live="polite"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          >
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{error}</span>
             </div>
             <button

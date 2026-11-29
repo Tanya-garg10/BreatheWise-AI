@@ -14,6 +14,7 @@ import {
   Menu,
   X,
 } from 'lucide-react';
+import { useEscapeKey } from '../utils/a11y';
 import type {
   ChatMessage,
   CityLocation,
@@ -103,6 +104,7 @@ export function WorkspaceShell({
   onChatMessagesChange,
 }: WorkspaceShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  useEscapeKey(() => setMobileMenuOpen(false), mobileMenuOpen);
 
   const weeklyCo2eKg = TRANSPARENT_IMPACT_ACTIONS.reduce(
     (sum, item) => sum + (impactQuantities[item.id] ?? 0) * item.kgCo2ePerUnit,
@@ -138,14 +140,18 @@ export function WorkspaceShell({
               <button
                 key={item.id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => handleNavClick(item.id)}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                   active
-                    ? 'bg-teal-50 text-teal-900'
+                    ? 'bg-teal-50 text-teal-900 font-semibold'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-teal-700' : 'text-slate-400'}`} />
+                <Icon
+                  aria-hidden="true"
+                  className={`h-4 w-4 shrink-0 ${active ? 'text-teal-700' : 'text-slate-400'}`}
+                />
                 <span className="truncate">{item.label}</span>
               </button>
             );
@@ -283,7 +289,7 @@ export function WorkspaceShell({
           </div>
         </header>
 
-        <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
+        <main id="main-content" tabIndex={-1} className="outline-none flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
           {activeTab === 'dashboard' && (
             <DashboardView
               snapshot={snapshot}

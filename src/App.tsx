@@ -162,6 +162,14 @@ export default function App() {
 
   return (
     <>
+      {/* Accessible Skip to Main Content Link for keyboard/screen reader navigation */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-teal-800 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2"
+      >
+        Skip to main content
+      </a>
+
       {viewMode === 'landing' ? (
         <LandingPage
           currentLocation={currentLocation}

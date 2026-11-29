@@ -3,6 +3,7 @@ import { LocateFixed, MapPin, Search, X, Loader2, AlertCircle } from 'lucide-rea
 import type { CityLocation } from '../types/breathewise';
 import { PRESET_CITIES } from '../utils/aqi';
 import { reverseGeocode, searchCities } from '../services/api';
+import { useEscapeKey, useFocusTrap } from '../utils/a11y';
 
 interface LocationModalProps {
   isOpen: boolean;
@@ -25,6 +26,9 @@ export function LocationModal({
   const [locating, setLocating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
+
+  useEscapeKey(onClose, isOpen && allowClose);
+  const modalRef = useFocusTrap<HTMLDivElement>(isOpen);
 
   if (!isOpen) return null;
 
@@ -87,7 +91,11 @@ export function LocationModal({
       aria-modal="true"
       aria-labelledby="location-modal-title"
     >
-      <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden">
+      <div
+        ref={modalRef}
+        className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden focus:outline-none"
+        tabIndex={-1}
+      >
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <div>
             <h2 id="location-modal-title" className="text-lg font-semibold text-slate-900">
@@ -101,10 +109,10 @@ export function LocationModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+              className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
               aria-label="Close location dialog"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -115,27 +123,39 @@ export function LocationModal({
               type="button"
               onClick={handleUseBrowserLocation}
               disabled={locating}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-2.5 text-sm font-medium text-teal-800 hover:bg-teal-100/80 transition-colors disabled:opacity-60 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-2.5 text-sm font-medium text-teal-800 hover:bg-teal-100/80 transition-colors disabled:opacity-60 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
             >
-              {locating ? <Loader2 className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />}
+              {locating ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <LocateFixed className="h-4 w-4" aria-hidden="true" />
+              )}
               {locating ? 'Detecting Location...' : 'Use Current Location'}
             </button>
 
-            <form onSubmit={handleSearch} className="flex flex-1 gap-2">
+            <form onSubmit={handleSearch} className="flex flex-1 gap-2" role="search" aria-label="City search form">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                />
+                <label htmlFor="city-search" className="sr-only">
+                  Search city name
+                </label>
                 <input
+                  id="city-search"
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search city (e.g. Delhi, London, Seoul)"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-9 pr-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none"
+                  aria-label="Search city name"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-9 pr-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 />
               </div>
               <button
                 type="submit"
                 disabled={searching}
-                className="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-800 transition-colors disabled:opacity-60 whitespace-nowrap shrink-0"
+                className="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-800 transition-colors disabled:opacity-60 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
               >
                 {searching ? 'Searching...' : 'Search'}
               </button>
@@ -143,8 +163,12 @@ export function LocationModal({
           </div>
 
           {error && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-              <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+            <div
+              role="alert"
+              aria-live="polite"
+              className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+            >
+              <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}

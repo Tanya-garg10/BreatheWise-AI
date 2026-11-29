@@ -72,7 +72,7 @@ export function LandingPage({
         </div>
       </header>
 
-      <main id="top">
+      <main id="main-content" tabIndex={-1} className="outline-none">
         {/* Hero Section */}
         <section className="mx-auto max-w-6xl px-6 pt-12 pb-14 lg:pt-16 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">

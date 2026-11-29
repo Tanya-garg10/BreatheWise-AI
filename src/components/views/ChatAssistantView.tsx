@@ -117,11 +117,16 @@ export function ChatAssistantView({
       </div>
 
       {/* Messages Viewport */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#FAFBF9]/60">
+      <div
+        className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#FAFBF9]/60"
+        role="log"
+        aria-live="polite"
+        aria-label="Conversation messages"
+      >
         {messages.length === 0 ? (
           <div className="max-w-xl mx-auto py-8 text-center space-y-6">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
-              <MessageSquare className="h-6 w-6" />
+              <MessageSquare className="h-6 w-6" aria-hidden="true" />
             </div>
             <div className="space-y-1.5">
               <h3 className="font-display text-lg font-semibold text-slate-900">
@@ -138,7 +143,7 @@ export function ChatAssistantView({
                   key={q}
                   type="button"
                   onClick={() => submitPrompt(q)}
-                  className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs font-medium text-slate-700 hover:border-teal-400 hover:bg-teal-50/40 transition-colors"
+                  className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs font-medium text-slate-700 hover:border-teal-400 hover:bg-teal-50/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 >
                   {q}
                 </button>
@@ -164,7 +169,7 @@ export function ChatAssistantView({
                   <FormattedMessage content={msg.content} />
                 )}
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono tabular-nums px-1">
+              <div className="mt-1 text-[11px] text-slate-500 font-mono tabular-nums px-1">
                 {msg.role === 'user' ? 'You' : 'BreatheWise AI'} · {formatDisplayTimestamp(msg.timestamp)}
                 {msg.contextSnapshot ? ` · ${msg.contextSnapshot}` : ''}
               </div>
@@ -173,23 +178,31 @@ export function ChatAssistantView({
         )}
 
         {loading && (
-          <div className="flex items-center gap-2 text-xs text-slate-500">
-            <Loader2 className="h-4 w-4 animate-spin text-teal-700" />
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-2 text-xs text-slate-500"
+          >
+            <Loader2 className="h-4 w-4 animate-spin text-teal-700" aria-hidden="true" />
             <span>Thinking with live Open-Meteo context...</span>
           </div>
         )}
 
         {error && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">
+          <div
+            role="alert"
+            aria-live="polite"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800"
+          >
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{error}</span>
             </div>
             {lastFailedPrompt && (
               <button
                 type="button"
                 onClick={() => submitPrompt(lastFailedPrompt, false)}
-                className="font-semibold underline"
+                className="font-semibold underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 rounded"
               >
                 Retry
               </button>
@@ -208,20 +221,30 @@ export function ChatAssistantView({
         }}
         className="border-t border-slate-200 bg-white p-4 flex items-center gap-3"
       >
+        <label htmlFor="chat-user-input" className="sr-only">
+          Ask about outdoor exercise, window timing, masks, or PM2.5
+        </label>
         <input
+          id="chat-user-input"
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about outdoor exercise, window timing, masks, or PM2.5..."
           maxLength={1000}
-          className="flex-1 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none"
+          aria-label="Ask about outdoor exercise, window timing, masks, or PM2.5"
+          className="flex-1 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
+          aria-label="Send message to AI assistant"
+          className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
         >
-          <Send className="h-4 w-4" />
+          {loading ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Send className="h-4 w-4" aria-hidden="true" />
+          )}
           <span className="hidden sm:inline">Send</span>
         </button>
       </form>

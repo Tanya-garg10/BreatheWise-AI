@@ -129,8 +129,13 @@ export function SustainableAlternativesView({
               max={25}
               step={1}
               value={distanceKm}
+              aria-valuemin={1}
+              aria-valuemax={25}
+              aria-valuenow={distanceKm}
+              aria-valuetext={`${distanceKm} kilometers`}
+              aria-label="One-Way Trip Distance"
               onChange={(e) => setDistanceKm(Number(e.target.value))}
-              className="w-full accent-teal-700"
+              className="w-full accent-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded"
             />
             <div className="flex justify-between text-[11px] text-slate-400 font-mono">
               <span>1 km</span>
@@ -140,16 +145,24 @@ export function SustainableAlternativesView({
           </div>
 
           <div className="space-y-2">
-            <span className="block text-xs font-semibold text-slate-700">Trip Purpose</span>
-            <div className="flex flex-wrap gap-2">
+            <span id="trip-purpose-label" className="block text-xs font-semibold text-slate-700">
+              Trip Purpose
+            </span>
+            <div
+              className="flex flex-wrap gap-2"
+              role="radiogroup"
+              aria-labelledby="trip-purpose-label"
+            >
               {(['Commute', 'School Run', 'Groceries'] as const).map((purpose) => (
                 <button
                   key={purpose}
                   type="button"
+                  role="radio"
+                  aria-checked={tripPurpose === purpose}
                   onClick={() => setTripPurpose(purpose)}
-                  className={`rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                     tripPurpose === purpose
-                      ? 'border-teal-600 bg-teal-700 text-white'
+                      ? 'border-teal-600 bg-teal-700 text-white font-semibold'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >

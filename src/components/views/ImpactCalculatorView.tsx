@@ -132,7 +132,11 @@ export function ImpactCalculatorView({
                 value={item.qty}
                 onChange={(e) => onUpdateQuantity(item.id, Number(e.target.value))}
                 aria-label={item.label}
-                className="w-full accent-teal-700"
+                aria-valuemin={0}
+                aria-valuemax={item.maxQuantity}
+                aria-valuenow={item.qty}
+                aria-valuetext={`${item.qty} ${item.unitLabel}`}
+                className="w-full accent-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 rounded"
               />
             </div>
 
