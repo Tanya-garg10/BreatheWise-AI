@@ -1,4 +1,4 @@
-import 'dotenv/config';
+﻿import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -138,9 +138,10 @@ async function fetchJsonWithTimeout(url: string, headers: Record<string, string>
   }
 }
 
+const app = express();
+app.use(express.json({ limit: '1mb' }));
+
 async function startServer() {
-  const app = express();
-  app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, timestamp: new Date().toISOString() });
@@ -636,12 +637,18 @@ Summarize this household's air-smart progress and suggest one realistic next-wee
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`BreatheWise AI server listening on http://localhost:${PORT}`);
-  });
+  if (!process.env.VERCEL) {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`BreatheWise AI server listening on http://localhost:${PORT}`);
+    });
+  }
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start BreatheWise AI server:', err);
-  process.exit(1);
-});
+export { app };
+
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start BreatheWise AI server:', err);
+    process.exit(1);
+  });
+}
