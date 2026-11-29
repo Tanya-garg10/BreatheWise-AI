@@ -16,33 +16,44 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-const FALLBACK_GEMINI_MODEL = 'gemini-3.8-flash';
+const CANDIDATE_MODELS = [
+  GEMINI_MODEL,
+  'gemini-2.5-flash',
+  'gemini-2.0-flash',
+  'gemini-1.5-flash',
+];
 
 async function generateWithFallback(
   ai: GoogleGenAI,
   params: Parameters<GoogleGenAI['models']['generateContent']>[0]
 ) {
-  try {
-    return await ai.models.generateContent(params);
-  } catch (err: unknown) {
-    const errorStr = String(err);
-    // If rate-limited, overloaded, or experimental model unavailable (503 / 429 / UNAVAILABLE), retry with fallback
-    if (
-      (errorStr.includes('503') ||
-        errorStr.includes('429') ||
-        errorStr.includes('UNAVAILABLE') ||
-        errorStr.includes('high demand') ||
-        errorStr.includes('ResourceExhausted')) &&
-      params.model !== FALLBACK_GEMINI_MODEL
-    ) {
-      console.warn(`Primary model ${params.model} overloaded, falling back to ${FALLBACK_GEMINI_MODEL}`);
+  let lastError: unknown;
+  const modelsToTry = Array.from(new Set([
+    params.model,
+    ...CANDIDATE_MODELS,
+  ]));
+
+  for (const model of modelsToTry) {
+    try {
       return await ai.models.generateContent({
         ...params,
-        model: FALLBACK_GEMINI_MODEL,
+        model,
       });
+    } catch (err: unknown) {
+      lastError = err;
+      const errorStr = String(err);
+      console.warn(`Model ${model} encountered error: ${errorStr}`);
+      // If it's an auth error, don't cycle through models
+      if (
+        errorStr.includes('API_KEY_INVALID') ||
+        errorStr.includes('401') ||
+        errorStr.includes('PERMISSION_DENIED')
+      ) {
+        throw err;
+      }
     }
-    throw err;
   }
+  throw lastError;
 }
 
 function getGeminiClient(): GoogleGenAI {
